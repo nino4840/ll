@@ -1,0 +1,173 @@
+/* =========================================================
+   style.css
+   รวม CSS ทั้งหมดของเกม: จัดตำแหน่ง canvas ให้เต็มจอ
+   และตกแต่ง UI overlay (HP bar, inventory, joystick ฯลฯ)
+   ========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #111;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* Canvas เต็มหน้าจอเสมอ ขนาดจริงถูกกำหนดใน renderer.js ตาม window.innerWidth/Height */
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #2b2b2b;
+  image-rendering: pixelated; /* ให้ภาพแนวพิกเซลคมชัด ไม่เบลอตอนขยาย */
+}
+
+/* กล่อง UI พื้นฐาน ลอยอยู่เหนือ canvas */
+.ui-panel {
+  position: fixed;
+  z-index: 10;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+  pointer-events: none; /* ไม่บังการคลิก/สัมผัสบน canvas */
+}
+
+.top-left {
+  top: 12px;
+  left: 12px;
+  width: 200px;
+}
+
+.bar-label {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 14px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid #000;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.15s linear;
+}
+
+.hp-fill { background: linear-gradient(#e74c3c, #c0392b); }
+.stamina-fill { background: linear-gradient(#f1c40f, #d4ac0d); }
+
+.level-text {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* แถบไอเทมด้านล่างกลางจอ */
+.bottom-center {
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.inventory-slot {
+  width: 44px;
+  height: 44px;
+  background: rgba(0,0,0,0.55);
+  border: 2px solid #555;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #eee;
+  position: relative;
+}
+
+.inventory-slot .count {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* ปุ่มโจมตี (ใช้บนมือถือ, ซ่อนอัตโนมัติถ้าเป็นจอใหญ่ผ่าน JS ตรวจ touch) */
+.mobile-button {
+  position: fixed;
+  z-index: 15;
+  right: 24px;
+  bottom: 100px;
+  width: 72px;
+  height: 72px;
+  background: rgba(200,50,50,0.55);
+  border: 3px solid rgba(255,255,255,0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+/* Joystick เสมือน */
+.joystick-zone {
+  position: fixed;
+  z-index: 15;
+  left: 24px;
+  bottom: 90px;
+  width: 120px;
+  height: 120px;
+}
+
+.joystick-base {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  border: 2px solid rgba(255,255,255,0.35);
+  position: relative;
+}
+
+.joystick-stick {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  position: absolute;
+  left: 35px;
+  top: 35px;
+}
+
+/* กล่องข้อความแจ้งเตือน (เก็บไอเทม, เลเวลอัพ ฯลฯ) */
+.message-box {
+  position: fixed;
+  z-index: 20;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  background: rgba(0,0,0,0.6);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.message-box.show {
+  opacity: 1;
+}

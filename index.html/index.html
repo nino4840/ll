@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Survival Fantasy RPG</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Canvas หลักของเกม: ทุกอย่างในเกม (แผนที่, ผู้เล่น, ศัตรู) จะถูกวาดลงบนนี้ -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- ===================== UI OVERLAY ===================== -->
+  <!-- แถบ HP / Stamina มุมซ้ายบน -->
+  <div id="statusPanel" class="ui-panel top-left">
+    <div class="bar-label">HP</div>
+    <div class="bar-bg"><div id="hpBarFill" class="bar-fill hp-fill"></div></div>
+    <div class="bar-label">Stamina</div>
+    <div class="bar-bg"><div id="staminaBarFill" class="bar-fill stamina-fill"></div></div>
+    <div id="levelText" class="level-text">Lv.1</div>
+  </div>
+
+  <!-- แถบไอเทม (Inventory) ด้านล่าง -->
+  <div id="inventoryBar" class="ui-panel bottom-center"></div>
+
+  <!-- ปุ่มโจมตี (มือถือ) -->
+  <div id="attackButton" class="mobile-button">⚔️</div>
+
+  <!-- Joystick เสมือนสำหรับมือถือ -->
+  <div id="joystickZone" class="joystick-zone">
+    <div id="joystickBase" class="joystick-base">
+      <div id="joystickStick" class="joystick-stick"></div>
+    </div>
+  </div>
+
+  <!-- ข้อความแจ้งเตือนกลางจอ (เก็บไอเทม, เลเวลอัพ ฯลฯ) -->
+  <div id="messageBox" class="message-box"></div>
+
+  <!-- ===================== โหลดสคริปต์ตามลำดับ dependency ===================== -->
+  <!-- ระบบ Engine หลัก ต้องโหลดก่อนเพราะไฟล์อื่นเรียกใช้ class/function เหล่านี้ -->
+  <script src="js/engine/input.js"></script>
+  <script src="js/engine/camera.js"></script>
+  <script src="js/engine/collision.js"></script>
+  <script src="js/engine/renderer.js"></script>
+  <script src="js/engine/save.js"></script>
+  <script src="js/engine/gameLoop.js"></script>
+
+  <!-- ระบบโลก -->
+  <script src="js/world/map.js"></script>
+
+  <!-- ระบบผู้เล่น -->
+  <script src="js/player/stats.js"></script>
+  <script src="js/player/inventory.js"></script>
+  <script src="js/player/movement.js"></script>
+  <script src="js/player/player.js"></script>
+
+  <!-- ระบบศัตรู -->
+  <script src="js/enemy/enemy.js"></script>
+  <script src="js/enemy/ai.js"></script>
+  <script src="js/enemy/spawn.js"></script>
+
+  <!-- ระบบต่อสู้ -->
+  <script src="js/combat/attack.js"></script>
+
+  <!-- ระบบ UI -->
+  <script src="js/ui/hpBar.js"></script>
+  <script src="js/ui/inventoryUI.js"></script>
+
+  <!-- ไฟล์เริ่มต้นเกม ต้องโหลดเป็นไฟล์สุดท้าย เพราะจะเรียกใช้ทุก class ข้างบน -->
+  <script src="game.js"></script>
+</body>
+</html>
